@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formula Evaluator</title>
+  <link rel="stylesheet" href="{% static 'formula_app/style.css' %}">
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-mark">
+      <div class="logo-icon">&#9889;</div>
+      <div>
+        <h1>Formula Evaluator</h1>
+        <p class="subtitle">Define custom expressions using A and B — results update instantly</p>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-ghost" onclick="clearAll()">Clear all</button>
+      <button class="btn-accent" onclick="addRow()">+ Add row</button>
+    </div>
+  </div>
+
+  <script type="application/json" id="initial-data">{{ data|json_script:"initial-data" }}</script>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <span class="th">#</span>
+      <span class="th">Description</span>
+      <span class="th th-mono">Value A</span>
+      <span class="th th-mono">Value B</span>
+      <span class="th th-mono">Formula</span>
+      <span class="th th-mono th-right">Result</span>
+      <span class="th"></span>
+    </div>
+    <div class="table-body" id="table-body"></div>
+  </div>
+
+  <div class="footer">
+    <span>Use <code>A</code> and <code>B</code> in your formula</span>
+    <span class="dot"></span>
+    <span>Supports <code>+ - * / ( ) %</code></span>
+    <span class="dot"></span>
+    <span>Example: <code>(A / B) * 100</code></span>
+  </div>
+
+  <script src="{% static 'formula_app/evaluate.js' %}"></script>
+
+</body>
+</html>
